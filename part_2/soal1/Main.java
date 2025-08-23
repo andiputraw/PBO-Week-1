@@ -5,35 +5,37 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-
-        BigInteger input = scanner.nextBigInteger();
-        int isBiggerThanLong = input.compareTo(new BigInteger(String.valueOf(Long.MAX_VALUE))) ;
         
-        if(isBiggerThanLong == 1) {
-            System.out.println("N can't be fitted anywhere");
-            scanner.close();
-            return;
+        // https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+        try (Scanner scanner = new Scanner(System.in)) {
+
+            while (true) {
+
+                BigInteger input = scanner.nextBigInteger();
+                int isBiggerThanLong = input.compareTo(new BigInteger(String.valueOf(Long.MAX_VALUE)));
+
+                if (isBiggerThanLong == 1) {
+                    System.out.println(input + " can't be fitted anywhere");
+                    continue;
+                }
+
+                long inputLong = input.longValue();
+                System.out.println(inputLong + " can be fitted in:");
+                if (inputLong >= Byte.MIN_VALUE && inputLong <= Byte.MAX_VALUE) {
+                    System.out.println("* byte");
+                }
+
+                if (inputLong >= Short.MIN_VALUE && inputLong <= Short.MAX_VALUE) {
+                    System.out.println("* short");
+                }
+
+                if (inputLong >= Integer.MIN_VALUE && inputLong <= Integer.MAX_VALUE) {
+                    System.out.println("* int");
+                }
+
+                System.out.println("* long");
+            }
+
         }
-
-        long inputLong = input.longValue();
-
-        if(inputLong < Byte.MAX_VALUE) {
-            System.out.println("* byte");
-        }
-
-
-        if(inputLong < Short.MAX_VALUE) {
-            System.out.println("* short");
-        }
-
-
-        if(inputLong < Integer.MAX_VALUE) {
-            System.out.println("* int");
-        }
-
-        System.out.println("* long");
-        
-        scanner.close();
     }
 }
